@@ -3,7 +3,7 @@ pipeline{
     stages{
         stage('checkout the code from github'){
             steps{
-                 git url: 'https://github.com/Faiz0603/Banking-java-project/'
+                 git url: 'https://github.com/Faiz0603/proo1/'
                  echo 'github url checkout'
             }
         }
@@ -25,12 +25,12 @@ pipeline{
         }
         stage('package with akshat'){
             steps{
-                sh 'mvn package'
+                sh 'mvn clean package'
             }
         }
         stage('run dockerfile'){
           steps{
-               sh 'docker build -t myimg .'
+                 sh 'docker build -t myimg .'
            }
          }
         stage('port expose'){
@@ -40,4 +40,5 @@ pipeline{
         }   
     }
 }
+
 
